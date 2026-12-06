@@ -15,10 +15,6 @@ jobs:
                 include:
                     #Mini (for each Symfony version)
                     -   php-version: '8.2'
-                        symfony-version: '6.4.*'
-                        composer-flags: '--prefer-stable --prefer-lowest'
-                        description: 'with SF 6.4.* lowest'
-                    -   php-version: '8.2'
                         symfony-version: '7.4.*'
                         composer-flags: '--prefer-stable --prefer-lowest'
                         description: 'with SF 7.4.* lowest'
@@ -26,14 +22,12 @@ jobs:
                         symfony-version: '8.1.*'
                         composer-flags: '--prefer-stable --prefer-lowest'
                         description: 'with SF 8.1.* lowest'
+                    -   php-version: '8.4'
+                        symfony-version: '8.2.*'
+                        composer-flags: '--prefer-stable --prefer-lowest'
+                        description: 'with SF 8.2.* lowest'
 
                     #Symfony versions
-                    -   php-version: '8.2'
-                        symfony-version: '6.4.*'
-                        description: 'with SF 6.4.*'
-                    -   php-version: '8.2'
-                        symfony-version: '6.4.*@dev'
-                        description: 'with SF 6.4.* dev'
                     -   php-version: '8.5'
                         symfony-version: '7.4.*'
                         description: 'with SF 7.4.*'
@@ -47,8 +41,14 @@ jobs:
                         symfony-version: '8.1.*@dev'
                         description: 'with SF 8.1.* dev'
                     -   php-version: '8.5'
+                        symfony-version: '8.2.*'
+                        description: 'with SF 8.2.*'
+                    -   php-version: '8.5'
                         symfony-version: '8.2.*@dev'
                         description: 'with SF 8.2.* dev'
+                    -   php-version: '8.5'
+                        symfony-version: '8.3.*@dev'
+                        description: 'with SF 8.3.* dev'
 
                     #PHP versions
                     -   php-version: '8.2'
