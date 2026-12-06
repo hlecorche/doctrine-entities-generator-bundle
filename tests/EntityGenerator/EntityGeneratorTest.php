@@ -93,7 +93,6 @@ class EntityGeneratorTest extends AbstractTestCase
         $entityGenerator = self::getContainer()->get(EntityGenerator::class);
         $reflectionClass = new \ReflectionClass(EntityGenerator::class);
         $method = $reflectionClass->getMethod('getFileParts');
-        $method->setAccessible(true);
         /** @var FileParts $result */
         $result = $method->invokeArgs($entityGenerator, [new \ReflectionClass($class)]);
 
@@ -126,7 +125,6 @@ class EntityGeneratorTest extends AbstractTestCase
         );
         $reflectionClass = new \ReflectionClass(EntityGenerator::class);
         $method = $reflectionClass->getMethod('getFileParts');
-        $method->setAccessible(true);
 
         $this->expectException(TagNotFoundException::class);
         $this->expectExceptionMessage('Class "Ecommit\DoctrineEntitiesGeneratorBundle\Tests\App\Entity\Author": Start tag or end tag is not found');
@@ -149,7 +147,6 @@ class EntityGeneratorTest extends AbstractTestCase
         $entityGenerator = self::getContainer()->get(EntityGenerator::class);
         $reflectionClass = new \ReflectionClass(EntityGenerator::class);
         $method = $reflectionClass->getMethod('renderBlock');
-        $method->setAccessible(true);
         $result = $method->invokeArgs($entityGenerator, [new \ReflectionClass(Author::class), 'end_tag']);
 
         $this->assertSame('}', $result);
@@ -213,10 +210,7 @@ class EntityGeneratorTest extends AbstractTestCase
     {
         $entityGenerator = self::getContainer()->get(EntityGenerator::class);
         $entityGeneratorReflection = new \ReflectionClass(EntityGenerator::class);
-        $getFilePartsReflection = $entityGeneratorReflection->getMethod('getFileParts');
-        $getFilePartsReflection->setAccessible(true);
         $propertyIsDefinedInClassFileReflection = $entityGeneratorReflection->getMethod('propertyIsDefinedInClassFile');
-        $propertyIsDefinedInClassFileReflection->setAccessible(true);
 
         $reflectionClass = new \ReflectionClass($class);
 
@@ -260,9 +254,7 @@ class EntityGeneratorTest extends AbstractTestCase
         $entityGenerator = self::getContainer()->get(EntityGenerator::class);
         $entityGeneratorReflection = new \ReflectionClass(EntityGenerator::class);
         $getFilePartsReflection = $entityGeneratorReflection->getMethod('getFileParts');
-        $getFilePartsReflection->setAccessible(true);
         $propertyIsDefinedInClassFileReflection = $entityGeneratorReflection->getMethod('methodIsDefinedOutsideBlock');
-        $propertyIsDefinedInClassFileReflection->setAccessible(true);
 
         $reflectionClass = new \ReflectionClass($class);
         /** @var FileParts $fileParts */
@@ -319,7 +311,6 @@ class EntityGeneratorTest extends AbstractTestCase
         $entityGenerator = self::getContainer()->get(EntityGenerator::class);
         $entityGeneratorReflection = new \ReflectionClass(EntityGenerator::class);
         $method = $entityGeneratorReflection->getMethod('buildMethodName');
-        $method->setAccessible(true);
         $result = $method->invokeArgs($entityGenerator, [$type, $fieldName]);
 
         $this->assertSame($expectedResult, $result);
@@ -362,7 +353,6 @@ class EntityGeneratorTest extends AbstractTestCase
         $entityGenerator = self::getContainer()->get(EntityGenerator::class);
         $entityGeneratorReflection = new \ReflectionClass(EntityGenerator::class);
         $method = $entityGeneratorReflection->getMethod('buildVariableName');
-        $method->setAccessible(true);
         $result = $method->invokeArgs($entityGenerator, [$type, $variableName]);
 
         $this->assertSame($expectedResult, $result);

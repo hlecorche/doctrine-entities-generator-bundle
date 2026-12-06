@@ -93,7 +93,6 @@ class EntitySearcherTest extends KernelTestCase
         $entitySearcher = new EntitySearcher($managerRegistry);
         $reflectionClass = new \ReflectionClass(EntitySearcher::class);
         $method = $reflectionClass->getMethod('inputMatchesClass');
-        $method->setAccessible(true);
         $result = $method->invokeArgs($entitySearcher, [
             'Foo\Bar\Class',
             $input,
@@ -204,7 +203,6 @@ class EntitySearcherTest extends KernelTestCase
         $entitySearcher = new EntitySearcher($managerRegistry);
         $reflectionClass = new \ReflectionClass(EntitySearcher::class);
         $method = $reflectionClass->getMethod('searchInManager');
-        $method->setAccessible(true);
         /** @var array<class-string> $result */
         $result = $method->invokeArgs($entitySearcher, [
             $manager,
